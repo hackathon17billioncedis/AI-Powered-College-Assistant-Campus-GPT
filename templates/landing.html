@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusGPT - LPU AI Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .landing-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: float 20s infinite linear;
+        }
+        
+        @keyframes float {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .hero-section p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 35px;
+            font-weight: 300;
+            position: relative;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        
+        .btn {
+            padding: 16px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #219a52, #27ae60);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #2c3e50;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.3);
+        }
+        
+        .features-section {
+            padding: 70px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            background: linear-gradient(to bottom, #f8f9fa, #ffffff);
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            border-radius: 15px;
+            background: white;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .feature-card:hover::before {
+            left: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+        
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: #6c757d;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+        
+        .chat-section {
+            padding: 50px 40px;
+            background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .chat-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+        }
+        
+        .chat-messages {
+            height: 320px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #fafbfc;
+            scrollbar-width: thin;
+            scrollbar-color: #3498db #f1f1f1;
+        }
+        
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #3498db;
+            border-radius: 3px;
+        }
+        
+        .message {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border-radius: 15px;
+            max-width: 85%;
+            line-height: 1.5;
+            animation: messageSlide 0.3s ease-out;
+            word-wrap: break-word;
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: white;
+            color: #2c3e50;
+            border: 1px solid #e9ecef;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .chat-input input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .chat-input button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .chat-input button:hover {
+            background: linear-gradient(135deg, #219a52, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+        
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .quick-btn {
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .quick-btn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .footer p {
+            font-size: 1.1em;
+            margin-bottom: 0;
+        }
+        
+        .footer a {
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: #2ecc71;
+            text-decoration: underline;
+        }
+        
+        /* Loading animation */
+        .typing-indicator {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #ecf0f1;
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .typing-dots {
+            display: inline-block;
+        }
+        
+        .typing-dots span {
+            animation: typing 1.4s infinite;
+            display: inline-block;
+        }
+        
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; }
+            30% { opacity: 1; }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero-section p {
+                font-size: 1.1em;
+            }
+            
+            .features-section {
+                padding: 40px 20px;
+                gap: 25px;
+            }
+            
+            .chat-section {
+                padding: 30px 20px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1>🎓 CampusGPT</h1>
+            <p>Your Intelligent AI Assistant for Lovely Professional University</p>
+            <div class="cta-buttons">
+                <a href="/login" class="btn btn-primary">🚀 Login as Student</a>
+                <a href="/register" class="btn btn-secondary">✨ Create Account</a>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Academic Support</h3>
+                <p>Get personalized help with courses, schedules, assignments, and study materials</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Campus Navigation</h3>
+                <p>Find your way around the 600+ acre LPU campus with intelligent directions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Faculty Directory</h3>
+                <p>Connect with professors, department contacts, and academic advisors</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎉</div>
+                <h3>Event Management</h3>
+                <p>Stay updated with campus events, deadlines, and academic activities</p>
+            </div>
+        </div>
+
+        <!-- Public Chat Section -->
+        <div class="chat-section">
+            <h2>💬 Ask About LPU</h2>
+            <div class="chat-container">
+                <div class="chat-messages" id="publicChatContainer">
+                    <div class="message bot-message">
+                        👋 Hello! I'm your LPU AI assistant. I can tell you about campus facilities, academic programs, admission procedures, and more. What would you like to know about Lovely Professional University?
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="publicQuestionInput" placeholder="Ask about LPU programs, campus life, facilities, or admission...">
+                    <button onclick="sendPublicMessage()">Send Message</button>
+                </div>
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="askQuick('Tell me about LPU campus facilities and infrastructure')">🏛️ Campus Facilities</button>
+                    <button class="quick-btn" onclick="askQuick('What engineering programs does LPU offer?')">🎓 Academic Programs</button>
+                    <button class="quick-btn" onclick="askQuick('How to apply for admission and what are the requirements?')">📝 Admission Process</button>
+                    <button class="quick-btn" onclick="askQuick('Where is LPU located and how to reach there?')">📍 Location & Travel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Ready for personalized assistance? <a href="/register">Create a free student account</a> to access all features!</p>
+        </div>
+    </div>
+
+    <script>
+        const publicChatContainer = document.getElementById('publicChatContainer');
+        const publicQuestionInput = document.getElementById('publicQuestionInput');
+
+        function addPublicMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.textContent = text;
+            publicChatContainer.appendChild(messageDiv);
+            publicChatContainer.scrollTop = publicChatContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message typing-indicator';
+            typingDiv.innerHTML = 'Thinking<span class="typing-dots"><span>.</span><span>.</span><span>.</span></span>';
+            publicChatContainer.appendChild(typingDiv);
+            publicChatContainer.scrollTop = publicChatContainer.scrollHeight;
+            return typingDiv;
+        }
+
+        function askQuick(question) {
+            publicQuestionInput.value = question;
+            sendPublicMessage();
+        }
+
+        async function sendPublicMessage() {
+            const question = publicQuestionInput.value.trim();
+            if (!question) return;
+
+            addPublicMessage(question, true);
+            publicQuestionInput.value = '';
+            
+            const typingIndicator = showTypingIndicator();
+
+            try {
+                const response = await fetch('/public-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+                
+                typingIndicator.remove();
+                
+                const data = await response.json();
+                addPublicMessage(data.answer);
+            } catch (error) {
+                typingIndicator.remove();
+                addPublicMessage('Sorry, I encountered an error. Please try again.');
+            }
+        }
+
+        // Handle Enter key
+        publicQuestionInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendPublicMessage();
+            }
+        });
+
+        // Auto-focus on input
+        publicQuestionInput.focus();
+    </script>
+</body>
+</html>
